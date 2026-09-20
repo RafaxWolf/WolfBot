@@ -25,7 +25,13 @@ const client = new Client({
 //* Configuración de DisTube
 require('./functions/musicHandler')(client)
 
-require('./conexion-atlas') //* Conexion a la base de datos
+//* Conexión a la base de datos (elige la activa en el arranque con la variable `MONGODB_ACTIVE` del .env)
+const { connectTo } = require("./functions/databaseManager")
+const initialDB = process.env.MONGODB_ACTIVE === "local" ? "local" : "atlas"
+
+connectTo(initialDB).catch(err =>
+    console.error(chalk.red(`[!] Ha ocurrido un error al conectarse a ${initialDB === "atlas" ? "MongoDB Atlas" : "MongoDB local"}:\n` + err))
+)
 
 // TODO: 
 //const vacRole = "862051677720936448"

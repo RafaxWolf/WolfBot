@@ -3,11 +3,9 @@ const { ActivityType } = require("discord.js")
 
 // Distube
 const { DisTube } = require("distube");
-const { YouTubePlugin } = require("@distube/youtube");
 const { DirectLinkPlugin } = require("@distube/direct-link");
 const { SpotifyPlugin } = require("@distube/spotify");
 const { SoundCloudPlugin } = require("@distube/soundcloud");
-const { FilePlugin } = require("@distube/file");
 const { YtDlpPlugin } = require("@distube/yt-dlp");
 
 // Libs

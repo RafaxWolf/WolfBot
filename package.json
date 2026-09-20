@@ -8,7 +8,8 @@
     "start": "node build/index.js",
     "dev": "nodemon src/index.js",
     "delete": "rimraf build",
-    "update": "ncu --upgrade && npm install"
+    "update": "ncu --upgrade && npm install",
+    "slash": "node src/slashcommands.js"
   },
   "keywords": [],
   "author": "RafaxWolf",

@@ -8,18 +8,23 @@ const { EmbedBuilder } = require("discord.js")
  * @param {string} title Titulo del embed.
  * @param {string} description Contenido/Descripción del embed.
  * @param {boolean} showFooter Crear/Mostar un Footer en el Embed
+ * @param {Array|null} fields Fields a agregar al embed (opcional).
  * @returns Envia el embed al canal donde esta el mensaje.
  */
 function normalEmbedBuilder(client, message, {
     color = "White",
     title = "Example",
     description = "No desc Provided",
-    showFooter = false
+    showFooter = false,
+    fields = null
 }) {
     const embed = new EmbedBuilder()
     .setColor(color)
     .setTitle(title)
     .setDescription(description)
+    if(fields && Array.isArray(fields) && fields.length > 0) {
+        embed.addFields(fields)
+    }
     if(showFooter) {
         embed.setFooter({ text: `${message.author.username}`, iconURL: message.author.displayAvatarURL() })
     }
