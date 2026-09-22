@@ -29,10 +29,8 @@ module.exports = {
     async run(client, interaction) {
         const subcommand = interaction.options.getSubcommand()
 
-        //? Subcomando: /database status
+        //* Subcomando: /database status
         if (subcommand === "status") {
-            await interaction.deferReply({ flags: MessageFlags.Ephemeral })
-
             const status = getStatus()
             const [atlasCheck, localCheck, activePing] = await Promise.all([
                 healthCheck("atlas"),
@@ -52,13 +50,13 @@ module.exports = {
                     { name: "Conexión activa", value: active },
                     { name: "MongoDB Atlas", value: formatHealth(atlasCheck), inline: true },
                     { name: "MongoDB local", value: formatHealth(localCheck), inline: true }
-                ]
-            }).setTimestamp()
-
-            return interaction.editReply({ embeds: [embed], flags: MessageFlags.Ephemeral })
+                ],
+                timestamp: true
+            })
+            return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral })
         }
 
-        //? Subcomando: /database switch
+        //* Subcomando: /database switch
         if (subcommand === "switch") {
             if (interaction.user.id !== AUTHOR_ID) {
                 return interaction.reply({ content: "❌ | No tienes permisos para usar este comando.", flags: MessageFlags.Ephemeral })
@@ -73,12 +71,12 @@ module.exports = {
                 const embed = normalEmbedBuilder(client, interaction, {
                     color: "Yellow",
                     title: "Sin cambios",
-                    description: `El bot ya está conectado a **${targetDB.label}**.`
-                }).setTimestamp()
+                    description: `El bot ya está conectado a **${targetDB.label}**.`,
+                    timestamp: true
+                })
+
                 return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral })
             }
-
-            await interaction.deferReply({ flags: MessageFlags.Ephemeral })
 
             //? HealthCheck de la base de datos de destino antes de cambiar
             const check = await healthCheck(target)
@@ -86,9 +84,11 @@ module.exports = {
                 const embed = normalEmbedBuilder(client, interaction, {
                     color: "Red",
                     title: "Base de datos no disponible",
-                    description: `No se pudo cambiar a **${targetDB.label}**.\n\`${check.error}\``
-                }).setTimestamp()
-                return interaction.editReply({ embeds: [embed], flags: MessageFlags.Ephemeral })
+                    description: `No se pudo cambiar a **${targetDB.label}**.\n\`${check.error}\``,
+                    timestamp: true
+                })
+
+                return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral })
             }
 
             const previous = current

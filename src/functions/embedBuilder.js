@@ -16,17 +16,24 @@ function normalEmbedBuilder(client, message, {
     title = "Example",
     description = "No desc Provided",
     showFooter = false,
-    fields = null
+    fields = null,
+    timestamp = false
 }) {
     const embed = new EmbedBuilder()
     .setColor(color)
     .setTitle(title)
     .setDescription(description)
+
     if(fields && Array.isArray(fields) && fields.length > 0) {
         embed.addFields(fields)
     }
+
     if(showFooter) {
         embed.setFooter({ text: `${message.author.username}`, iconURL: message.author.displayAvatarURL() })
+    }
+
+    if(timestamp) {
+        embed.setTimestamp()
     }
 
     return embed;

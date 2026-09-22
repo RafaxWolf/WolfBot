@@ -38,42 +38,44 @@ module.exports = {
         const password = interaction.options.getString("password") || defaultPasswd
         const encryptMethod = interaction.options.get("method").value
 
-        /**
-         * Decrypt a text with a password and with a different methods
-         * @param {string} text Text to Encrypt
-         * @param {string} passwd Password of the Encryted Text
-         * @param {string} method Method of Encryption
-         */
-        function decrypt(text,passwd,method){
-            switch (method){
-                case "b64":
-                    var ciphertext = CryptoJS.enc.Utf8(text).toString();
-                    interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}`, flags: MessageFlags.Ephemeral })
-                    break;
-                
-                case "aes":
-                    var ciphertext = CryptoJS.AES.decrypt(text, passwd).toString();
-                    interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}\nContraseña: ${passwd}`, flags: MessageFlags.Ephemeral })
-                    break;
-
-                case "hex":
-                    var ciphertext = CryptoJS.enc.Utf8(text).toString();
-                    interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}`, flags: MessageFlags.Ephemeral })
-                    break;
-
-                case _:
-                    interaction.reply({ content: "[!] Error al desencriptar.", flags: MessageFlags.Ephemeral })
-                    break;
-            }
-        }
-
         if(encryptMethod){
             //interaction.reply({ content: `Método de Encriptacion Utilizado: ${encryptMethod}`, flags: MessageFlags.Ephemeral })
-            decrypt(message,password,encryptMethod)
+            decrypt(client, interaction, message, password, encryptMethod)
         } else {
             return;
         }
 
     }
         
+}
+
+/**
+ * Decrypt a text with a password and with a different methods
+ * @param {Client} client Discord.js Client
+ * @param {Interaction} interaction Discord.js Interaction
+ * @param {string} text Text to Encrypt
+ * @param {string} passwd Password of the Encryted Text
+ * @param {string} method Method of Encryption
+ */
+function decrypt(client, interaction, text, passwd, method){
+    switch (method){
+        // Base64
+        case "b64":
+            var ciphertext = CryptoJS.enc.Utf8(text).toString();
+            interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}`, flags: MessageFlags.Ephemeral })
+            break;
+        // AES
+        case "aes":
+            var ciphertext = CryptoJS.AES.decrypt(text, passwd).toString();
+            interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}\nContraseña: ${passwd}`, flags: MessageFlags.Ephemeral })
+            break;
+        // Hex
+        case "hex":
+            var ciphertext = CryptoJS.enc.Utf8(text).toString();
+            interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}`, flags: MessageFlags.Ephemeral })
+            break;
+        case _:
+            interaction.reply({ content: "[!] Error al desencriptar.", flags: MessageFlags.Ephemeral })
+            break;
+    }
 }

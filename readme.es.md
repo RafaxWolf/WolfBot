@@ -2,6 +2,10 @@
 
 WolfBot es un bot de Discord desarrollado con JavaScript a lo largo de más de cuatro años. Ofrece un conjunto de características para gestionar comunidades de Discord, incluyendo verificación, moderación y comandos personalizables.
 
+***Language***
+- 🇪🇸 Español
+- [🇺🇸 English](./readme.md)
+
 ## Tabla de contenidos
 - [Instalación](#instalación)
 - [Configuración](#configuración)

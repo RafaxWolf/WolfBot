@@ -1,6 +1,12 @@
 # Handlers
 
-WolfBot's functionality is split into modular **handlers**. Each handler type lives in a dedicated folder and is discovered and loaded automatically at startup (handlers are `require()`d at boot, no manual registration needed).
+WolfBot's functionality is split into modular **handlers**. Each handler type lives in a dedicated folder and is discovered and loaded automatically at startup.
+
+(handlers are created with `require()` at boot, no manual registration needed)
+
+***Language***
+- [🇪🇸 Español](/Documents/Handler.es.md)
+- 🇺🇸 English
 
 ## Handler types
 
@@ -139,6 +145,3 @@ module.exports = model('name', name)
 - Schemas: `src/Schema/` (e.g. `economia-schema.js`, `xp-schema.js`).
 
 For more detailed information, see the full [Handlers reference](/Documents/Handlers.md).
-
-## En español
-[Handler.es.md](/Documents/Handler.es.md) – This document is also available in Spanish.

@@ -1,6 +1,12 @@
 # Handlers
 
-La funcionalidad de WolfBot se divide en **handlers** modulares. Cada tipo de handler vive en una carpeta dedicada y se descubre y carga automáticamente al iniciar el bot (los handlers se `require()`ean al arrancar, no hace falta registrarlos a mano).
+La funcionalidad de WolfBot se divide en **handlers** modulares. Cada tipo de handler vive en una carpeta dedicada y se descubre y carga automáticamente al iniciar el bot. 
+
+(los handlers se crean con `require()` al arrancar el bot, no hace falta registrarlos a mano)
+
+***Language***
+- 🇪🇸 Español
+- [🇺🇸 English](/Documents/Handler.md)
 
 ## Tipos de handlers
 
@@ -137,7 +143,3 @@ module.exports = model('name', name)
 - Comandos slash: `src/slashcmd/` (ej. `ping.js`, `database.js`).
 - Eventos: `src/events/` (ej. `interactionCreate.js`, `ready.js`).
 - Esquemas: `src/Schema/` (ej. `economia-schema.js`, `xp-schema.js`).
-
-## En inglés
-
-[Handler.md](/Documents/Handler.md) – Esta versión está traducida al inglés.
