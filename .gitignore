@@ -37,6 +37,7 @@ src/commands/Music/filter.js
 shopitems.json
 new-modals.js
 old-decrypt.js
+codex-session*
 
 # Directories
 Templates/

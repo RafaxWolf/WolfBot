@@ -29,6 +29,8 @@ module.exports = {
     async run(client, interaction) {
         const subcommand = interaction.options.getSubcommand()
 
+        interaction.deferReply({ ephemeral: true }) //? Se defiere la respuesta para dar tiempo a procesar la información
+
         //* Subcomando: /database status
         if (subcommand === "status") {
             const status = getStatus()
@@ -53,13 +55,13 @@ module.exports = {
                 ],
                 timestamp: true
             })
-            return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral })
+            return interaction.editReply({ embeds: [embed], flags: MessageFlags.Ephemeral })
         }
 
         //* Subcomando: /database switch
         if (subcommand === "switch") {
             if (interaction.user.id !== AUTHOR_ID) {
-                return interaction.reply({ content: "❌ | No tienes permisos para usar este comando.", flags: MessageFlags.Ephemeral })
+                return interaction.editReply({ content: "❌ | No tienes permisos para usar este comando.", flags: MessageFlags.Ephemeral })
             }
 
             const target = interaction.options.getString("base")
@@ -75,7 +77,7 @@ module.exports = {
                     timestamp: true
                 })
 
-                return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral })
+                return interaction.editReply({ embeds: [embed], flags: MessageFlags.Ephemeral })
             }
 
             //? HealthCheck de la base de datos de destino antes de cambiar
@@ -88,7 +90,7 @@ module.exports = {
                     timestamp: true
                 })
 
-                return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral })
+                return interaction.editReply({ embeds: [embed], flags: MessageFlags.Ephemeral })
             }
 
             const previous = current

@@ -1,6 +1,5 @@
 const { Schema, model} = require("mongoose")
 
-//const ObjectId = Schema.ObjectId
 const economia = new Schema({
     guildID: String,
     userID: String,
