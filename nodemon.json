@@ -1,3 +1,4 @@
 {
-    "ignore": ["*.json", "*.txt", "*.gitignore", "Dockerfile", "dockerignore", "slashCommandsHandler.js", "commandsHandler.js", "*-base.js", "help.js" ,"*.py", "*-player-script.js"]
+    "ignore": ["*.json", "*.txt", "*.gitignore", "Dockerfile", "dockerignore", "slashCommandsHandler.js", "commandsHandler.js", "*-base.js", "help.js" ,"*.py", "*-player-script.js"],
+    "env": { "WOLFBOT_RESTART_WITH_NODEMON": "1" }
 }

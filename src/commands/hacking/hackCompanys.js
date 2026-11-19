@@ -1,11 +1,10 @@
 module.exports = {
-  name: "hackcompanys",
-  alias: [""],
+	name: 'hackcompanys',
+	alias: [''],
 
-execute (client, message, args){
+	execute(client, message, args) {
 
-  
 
- }
+	},
 
-}
+};

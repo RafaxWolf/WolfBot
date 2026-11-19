@@ -1,42 +1,32 @@
-const { AttachmentBuilder } = require("discord.js")
-const { RankCardBuilder } = require("canvacord")
-const levels = require('../../Schema/xp-schema')
+const { AttachmentBuilder } = require('discord.js');
+const { RankCardBuilder, Font } = require('canvacord');
+const levels = require('../../Schema/xp-schema');
+Font.loadDefault();
 
 module.exports = {
-  name: "rank",
-  alias: ["nivel"],
+	name: 'rank',
+	alias: ['nivel'],
+	async execute(client, message) {
+		if (!message.guild) return message.reply('Este comando solo funciona dentro de un servidor.');
 
-async execute (client, message, args){
+		const user = message.mentions.users.first() || message.author;
+		const data = await levels.findOne({ guildID: message.guild.id, userID: user.id });
+		if (!data) return message.reply(`❌ | El usuario ${user} no tiene progreso en este servidor.`);
 
-  let user = message.mentions.users.first() || message.author
+		const members = await levels.find({ guildID: message.guild.id }).sort({ level: -1, xp: -1 });
+		const rank = members.findIndex(member => member.userID === user.id) + 1;
+		const card = new RankCardBuilder()
+			.setAvatar(user.displayAvatarURL({ extension: 'png', size: 256 }))
+			.setUsername(user.username)
+			.setDisplayName(user.globalName || user.username)
+			.setCurrentXP(data.xp)
+			.setRequiredXP(data.limit)
+			.setLevel(data.level)
+			.setRank(rank)
+			.setStatus(user.presence?.status || 'online')
+			.setStyles({ progressbar: { thumb: { backgroundColor: '#0D6E00' } } });
 
-  const data = await levels.findOne({ guildID: message.guild.id, userID: user.id })
-  if(!data) return message.author.send(`❌ | El usuario ${user} no tiene ningún progreso en el servidor`)
-
-  let dataGlobal = await levels.find({ guildID: message.guild.id }).sort([["xp", "descending"]]).exec()
-
-  if(!dataGlobal) return message.author.send("❌ | Nadie en el servidor tiene algún progreso")
-
-  dataGlobal = dataGlobal
-  const rankCard = new RankCardBuilder()
-  .setAvatar(user.displayAvatarURL({ size: 2048, format: "png" }))
-  .setCurrentXP(data.xp)
-  .setRequiredXP(data.limit)
-  .setLevel(data.level)
-  .setStatus("online")
-  //.setProgressBar("#0D6E00", "COLOR")
-  .setUsername(user.username)
-  //.setDiscriminator(message.guild.name)
-  .setRank(dataGlobal.findIndex(dataUser => dataUser.userID === user.id) + 1)
-
-  const buffer = await rankCard.build({
-    format: "png"
-  })
-
-  const attachment = new AttachmentBuilder(buffer, "rank.png")
-
-  message.channel.send({ files: [attachment] })
-
- }
-
-}
+		const buffer = await card.build({ format: 'png' });
+		return message.channel.send({ files: [new AttachmentBuilder(buffer, { name: 'rank.png' })] });
+	},
+};

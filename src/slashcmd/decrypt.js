@@ -1,53 +1,54 @@
-const { SlashCommandBuilder, MessageFlags } = require("discord.js")
-var CryptoJS = require("crypto-js")
-var defaultPasswd = "Password";
+const { SlashCommandBuilder, MessageFlags } = require('discord.js');
+const CryptoJS = require('crypto-js');
+const defaultPasswd = 'Password';
 
 module.exports = {
-    data: new SlashCommandBuilder()
-    .setName("decrypt")
-    .setDescription("Desencripta un mensaje encriptado")
-    .addStringOption(option =>
-        option
-        .setName("text")
-        .setDescription("Texto o mensaje a desencriptar")
-        .setRequired(true)
-    )
+	data: new SlashCommandBuilder()
+		.setName('decrypt')
+		.setDescription('Desencripta un mensaje encriptado')
+		.addStringOption(option =>
+			option
+				.setName('text')
+				.setDescription('Texto o mensaje a desencriptar')
+				.setRequired(true),
+		)
 
-    .addStringOption(option =>
-        option
-        .setName("method")
-        .setDescription("Método de encriptacion usado (por defecto 'Base64')")
-        .setChoices(
-            { name: "Base64", value: "b64" },
-            { name: "Hex", value: "hex" },
-            { name: "Advanced Encryption Standard (AES)", value: "aes" },
-        )
-        .setRequired(true)
-    )
+		.addStringOption(option =>
+			option
+				.setName('method')
+				.setDescription('Método de encriptacion usado (por defecto \'Base64\')')
+				.setChoices(
+					{ name: 'Base64', value: 'b64' },
+					{ name: 'Hex', value: 'hex' },
+					{ name: 'Advanced Encryption Standard (AES)', value: 'aes' },
+				)
+				.setRequired(true),
+		)
 
-    .addStringOption(option =>
-        option
-        .setName("password")
-        .setDescription("La contraseña para desencriptar el mensaje (por defecto: 'Password')")
-        .setMinLength(5)
-        .setMaxLength(30)
-    ),
+		.addStringOption(option =>
+			option
+				.setName('password')
+				.setDescription('La contraseña para desencriptar el mensaje (por defecto: \'Password\')')
+				.setMinLength(5)
+				.setMaxLength(30),
+		),
 
-    async run(client, interaction){
-        const message = interaction.options.getString("text")
-        const password = interaction.options.getString("password") || defaultPasswd
-        const encryptMethod = interaction.options.get("method").value
+	async run(client, interaction) {
+		const message = interaction.options.getString('text');
+		const password = interaction.options.getString('password') || defaultPasswd;
+		const encryptMethod = interaction.options.get('method').value;
 
-        if(encryptMethod){
-            //interaction.reply({ content: `Método de Encriptacion Utilizado: ${encryptMethod}`, flags: MessageFlags.Ephemeral })
-            decrypt(client, interaction, message, password, encryptMethod)
-        } else {
-            return;
-        }
+		if (encryptMethod) {
+			// interaction.reply({ content: `Método de Encriptacion Utilizado: ${encryptMethod}`, flags: MessageFlags.Ephemeral })
+			decrypt(client, interaction, message, password, encryptMethod);
+		}
+		else {
+			return;
+		}
 
-    }
-        
-}
+	},
+
+};
 
 /**
  * Decrypt a text with a password and with a different methods
@@ -57,25 +58,25 @@ module.exports = {
  * @param {string} passwd Password of the Encryted Text
  * @param {string} method Method of Encryption
  */
-function decrypt(client, interaction, text, passwd, method){
-    switch (method){
-        // Base64
-        case "b64":
-            var ciphertext = CryptoJS.enc.Utf8(text).toString();
-            interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}`, flags: MessageFlags.Ephemeral })
-            break;
-        // AES
-        case "aes":
-            var ciphertext = CryptoJS.AES.decrypt(text, passwd).toString();
-            interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}\nContraseña: ${passwd}`, flags: MessageFlags.Ephemeral })
-            break;
-        // Hex
-        case "hex":
-            var ciphertext = CryptoJS.enc.Utf8(text).toString();
-            interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}`, flags: MessageFlags.Ephemeral })
-            break;
-        case _:
-            interaction.reply({ content: "[!] Error al desencriptar.", flags: MessageFlags.Ephemeral })
-            break;
-    }
+function decrypt(client, interaction, text, passwd, method) {
+	switch (method) {
+	// Base64
+	case 'b64':
+		var ciphertext = CryptoJS.enc.Utf8(text).toString();
+		interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}`, flags: MessageFlags.Ephemeral });
+		break;
+		// AES
+	case 'aes':
+		var ciphertext = CryptoJS.AES.decrypt(text, passwd).toString();
+		interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}\nContraseña: ${passwd}`, flags: MessageFlags.Ephemeral });
+		break;
+		// Hex
+	case 'hex':
+		var ciphertext = CryptoJS.enc.Utf8(text).toString();
+		interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}`, flags: MessageFlags.Ephemeral });
+		break;
+	case _:
+		interaction.reply({ content: '[!] Error al desencriptar.', flags: MessageFlags.Ephemeral });
+		break;
+	}
 }

@@ -1,9 +1,9 @@
-const { Schema, model} = require("mongoose")
+const { Schema, model } = require('mongoose');
 
 const inventory = new Schema({
-    userID: String,
-    guildID: String,
-    Inventory: Object,
+	userID: String,
+	guildID: String,
+	Inventory: Object,
 });
 
-module.exports = model('inventory', inventory)
+module.exports = model('inventory', inventory);

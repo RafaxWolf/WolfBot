@@ -1,12 +1,12 @@
-const { Schema, model} = require("mongoose")
+const { Schema, model } = require('mongoose');
 
 const warn = new Schema({
-    userID: String,
-    moderadorID: String,
-    razon: {
-        type: String
-    },
-    timestamp: Date
+	userID: String,
+	moderadorID: String,
+	razon: {
+		type: String,
+	},
+	timestamp: Date,
 });
 
-module.exports = model('warn', warn)
+module.exports = model('warn', warn);

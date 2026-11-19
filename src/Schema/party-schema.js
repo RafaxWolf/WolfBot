@@ -1,13 +1,13 @@
-const { Schema, model} = require("mongoose")
+const { Schema, model } = require('mongoose');
 
 const parties = new Schema({
-  guildID: String,
-  creatorID: String,
-  channelID: String,
-  channelOwner: String,
-  activity: {
-    type: String,
-  }
+	guildID: String,
+	creatorID: String,
+	channelID: String,
+	channelOwner: String,
+	activity: {
+		type: String,
+	},
 });
 
-module.exports = model('party', parties)
+module.exports = model('party', parties);

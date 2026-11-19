@@ -9,7 +9,9 @@
     "dev": "nodemon src/index.js",
     "delete": "rimraf build",
     "update": "ncu --upgrade && npm install",
-    "slash": "node src/slashcommands.js"
+    "slash": "node src/slashcommands.js",
+    "lint": "eslint .",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "RafaxWolf",
@@ -49,9 +51,15 @@
     "youtubei.js": "^18.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@eslint/json": "^2.1.1",
+    "@eslint/markdown": "^9.0.0",
+    "@eslint/shell": "^0.1.2",
     "@faker-js/faker": "^10.5.0",
     "chalk": "^4.1.2",
     "copyfiles": "^2.4.1",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
     "nodemon": "^3.1.14",
     "rimraf": "^6.1.3"
   },

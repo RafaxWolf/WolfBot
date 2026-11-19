@@ -1,35 +1,37 @@
 const Discord = require('discord.js');
-const { Permissions } = require('discord.js')
+const { Permissions } = require('discord.js');
 const ms = require('ms');
 
 module.exports = {
-  name: "unmute",
-  alias: [""],
+	name: 'unmute',
+	alias: [''],
 
-execute (client, message, args){
+	execute(client, message, args) {
 
-    var perms = message.member.permission.has(Permissions.FLAGS.MANAGE_MESSAGES) //permisos del mod
-  
-  if(perms) {
+		const perms = message.member.permission.has(Permissions.FLAGS.MANAGE_MESSAGES); // permisos del mod
 
-     const user = message.mentions.members.first() || message.guild.members.cache.get(args[0]) //mencion
+		if (perms) {
 
-  if(user) {
+			const user = message.mentions.members.first() || message.guild.members.cache.get(args[0]); // mencion
 
-    let mainrole = message.guild.roles.cache.find(role => role.id === "862054591323570186") //rol principal
-    let muterole = message.guild.roles.cache.find(role => role.id === "935402755483369472") //rol mute
+			if (user) {
 
-    user.roles.remove(muterole);
-    user.roles.add(mainrole);
-    message.channel.send(`El moderador **${message.author.username}** ha DesMuteado a **${user.user.username}**!`)
+				const mainrole = message.guild.roles.cache.find(role => role.id === '862054591323570186'); // rol principal
+				const muterole = message.guild.roles.cache.find(role => role.id === '935402755483369472'); // rol mute
 
-  }else {
-    message.channel.reply("Usuario desconocido!")
-  }
-    }else {
-        message.channel.send("No eres un moderador!")
-    }
+				user.roles.remove(muterole);
+				user.roles.add(mainrole);
+				message.channel.send(`El moderador **${message.author.username}** ha DesMuteado a **${user.user.username}**!`);
 
- }
+			}
+			else {
+				message.channel.reply('Usuario desconocido!');
+			}
+		}
+		else {
+			message.channel.send('No eres un moderador!');
+		}
 
-}
+	},
+
+};
