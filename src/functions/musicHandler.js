@@ -3,6 +3,7 @@ const { ActivityType } = require('discord.js');
 
 // Distube
 const { DisTube } = require('distube');
+const { YouTubePlugin } = require('@distube/youtube');
 const { DirectLinkPlugin } = require('@distube/direct-link');
 const { SpotifyPlugin } = require('@distube/spotify');
 const { SoundCloudPlugin } = require('@distube/soundcloud');
@@ -21,7 +22,7 @@ module.exports = (client) => {
 		savePreviousSongs: true,
 		nsfw: true,
 		plugins: [
-			// new YouTubePlugin(),
+			new YouTubePlugin(),
 			new DirectLinkPlugin(),
 			new SpotifyPlugin(),
 			new SoundCloudPlugin(),
@@ -114,7 +115,7 @@ Full Error: ${JSON.stringify(err, Object.getOwnPropertyNames(err), 2)}
 
 		.on('searchResult', async (message, result) => {
 			let i = 0;
-			const search = await normalEmbedBuilder(
+			const searchEmbed = normalEmbedBuilder(
 				client, message, {
 					color: 'Blue',
 					title: '**Elige una de las opciones de abajo**',
@@ -122,9 +123,10 @@ Full Error: ${JSON.stringify(err, Object.getOwnPropertyNames(err), 2)}
 					showFooter: true,
 				},
 			);
+			const searchMessage = await message.channel.send({ embeds: [searchEmbed] });
 
 			setTimeout(() => {
-				search.delete().catch(console.error);
+				searchMessage.delete().catch(console.error);
 			}, 20000);
 		})
 

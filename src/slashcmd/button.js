@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, PermissionFlagsBits, ActionRowBuilder, ButtonBuilder, EmbedBuilder, InteractionContextType, MessageFlags } = require('discord.js');
+const { SlashCommandBuilder, PermissionFlagsBits, ActionRowBuilder, ButtonBuilder, InteractionContextType, MessageFlags } = require('discord.js');
 
 module.exports = {
 	data: new SlashCommandBuilder()

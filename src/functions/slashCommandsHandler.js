@@ -10,14 +10,10 @@ function centerText(text, width) {
 
 // Crea la Collection para los Slash Commands
 const slashCommands = new Collection();
-
-// Detecta los Slash Commands Existentes
 const slashcommandsFiles = fs.readdirSync(path.join(__dirname, '../slashcmd')).filter(file => file.endsWith('.js'));
 
 // Calcula el archivo con el nombre mas largo
 const maxLength = Math.max(...slashcommandsFiles.map(file => file.length));
-
-// Definir el ancho de la lista de Slash Commands
 const totalWidth = maxLength + 21; // +10 para el texto adicional y los espacios
 
 // Header centrado
@@ -29,6 +25,7 @@ console.log(' ║' + centerText(headerText, consoleWidth - 2) + '║');
 console.log(' ╚' + '═'.repeat(consoleWidth - 2) + '╝');
 
 console.log('╔' + '═'.repeat(totalWidth) + '╗');
+
 slashcommandsFiles.forEach((file, index) => {
 	const slash = require(path.join(__dirname, `../slashcmd/${file}`));
 	const paddedFile = file.padEnd(maxLength, ' '); // Rellenar con espacios para alinear
@@ -38,6 +35,7 @@ slashcommandsFiles.forEach((file, index) => {
 	}
 	slashCommands.set(slash.data.name, slash);
 });
+
 console.log('╚' + '═'.repeat(totalWidth) + '╝');
 
 module.exports = slashCommands;

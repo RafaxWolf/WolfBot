@@ -280,7 +280,7 @@ async function buildProcess(src, dest, buildHash) {
 	await sleep(500);
 
 	console.log();
-	console.log(chalk.cyanBright(`[+] ${filesToBuild.length} archivos encontrados a buildear.`));
+	console.log(chalk.cyanBright(`[+] ${filesToBuild.length} Archivos encontrados a buildear.`));
 	console.log();
 
 	console.log(chalk.greenBright('[+] Iniciando la creación de la build...'));

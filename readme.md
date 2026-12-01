@@ -13,6 +13,7 @@ WolfBot is a Discord bot built with JavaScript over more than four years of deve
 - [Docker Compose](#docker-compose)
 - [FAQ](#faq)
 - [Handlers](#handlers)
+- [Tests](#tests)
 - [Embeds](#embeds)
 - [Author](#author)
 - [License](#license)
@@ -89,11 +90,11 @@ A: Fork the repo, create a feature branch, and submit a pull request.
 
 ## Handlers
 
-WolfBot's functionality is split into modular **handlers** that live under the `build/` directory. These handlers are automatically loaded at startup.
+WolfBot's source handlers live under `src/`; `npm run build` copies them into `build/` for production.
 
 ### Prefix Commands
 
-- **Location:** `build/commands/<category>/`
+- **Location:** `src/commands/<Category>/`
 - **File format:** Any `.js` file that exports an object with the following keys:
   - `name` (string)
   - `alias` (array of strings, optional)
@@ -112,7 +113,7 @@ module.exports = {
 
 ### Slash Commands
 
-- **Location:** `build/slashcmd/` or `build/commands/<category>/slash/`
+- **Location:** `src/slashcmd/`
 - **File format:** Any `.js` file that exports an object with:
   - `data` – a `SlashCommandBuilder` instance describing the command
   - `run(client, interaction)` – async function handling the command
@@ -133,7 +134,7 @@ module.exports = {
 
 ### Events
 
-- **Location:** `build/events/`
+- **Location:** `src/events/`
 - **File format:** Any `.js` file that exports an object with:
   - `name` (event name, e.g., `ready`)
   - `execute(client)` – function called when the event fires
@@ -150,7 +151,7 @@ module.exports = {
 
 ### Schemas
 
-- **Location:** `build/Schema/` or `src/models/`
+- **Location:** `src/Schema/`
 - **File format:** Any `.js` file that exports a Mongoose model.
 - **Example (`user.js`):**
 
@@ -168,11 +169,15 @@ module.exports = model("User", UserSchema);
 
 ---
 
-For more detailed information, see the full [Handlers reference](/Documents/Handlers.md).
+For handler layouts and interaction routing, see the [Handlers guide](./Documents/Handler.md).
+
+## Tests
+
+Run the isolated unit and contract tests with `npm test`. They use Node's built-in test runner and live outside `src/` in [`tests/`](./tests/). See the [testing guide](./Documents/Testing.md) for coverage and boundaries.
 
 ## Embeds
 
-For embed helpers reference (options and usage examples), see [Embeds.md](/Documents/Embeds.md).
+For embed helper options and examples, see [Embeds.md](./Documents/Embeds.md).
 
 ## Author
 

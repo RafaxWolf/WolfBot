@@ -11,12 +11,14 @@ const prefixCommands = new Collection();
     });
 }); */
 
-const folder = fs.readdirSync(path.join(__dirname, '../commands/')).map((subfolder) => {
-	const files = fs.readdirSync(path.join(__dirname, `../commands/${subfolder}`)).filter((file) => file.endsWith('.js'));
-	for (const file of files) {
-		const command = require(path.join(__dirname, `../commands/${subfolder}/${file}`));
-		prefixCommands.set(command.name, command);
+	fs.readdirSync(path.join(__dirname, '../commands/')).map((subfolder) => {
+		const files = fs.readdirSync(path.join(__dirname, `../commands/${subfolder}`)).filter((file) => file.endsWith('.js'));
+		
+		for (const file of files) {
+			const command = require(path.join(__dirname, `../commands/${subfolder}/${file}`));
+			prefixCommands.set(command.name, command);
+		}
 	}
-});
+);
 
 module.exports = prefixCommands;

@@ -1,6 +1,7 @@
+const cooldowns = new Map();
+const cooldownTime = 5;
+
 module.exports = (client, message, command) => {
-	const cooldowns = new Map(); // Mapa para almacenar los cooldowns de los comandos
-	const cooldownTime = 5; // Tiempo de cooldown en segundos
 
 	// Verificar si el comando tiene un mapa de cooldowns, si no, crear uno nuevo
 	if (!cooldowns.has(command)) {
@@ -29,5 +30,7 @@ module.exports = (client, message, command) => {
 	timestamps.set(message.author.id, now);
 
 	// Eliminar el timestamp después de que el cooldown haya expirado
-	setTimeout(() => timestamps.delete(message.author.id), cooldownAmount);
+	setTimeout(() => {
+		if (timestamps.get(message.author.id) === now) timestamps.delete(message.author.id);
+	}, cooldownAmount);
 };

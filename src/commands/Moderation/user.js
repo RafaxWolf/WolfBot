@@ -7,39 +7,43 @@ module.exports = {
 
 	async execute(client, message, args) {
 
+		// Definir variables
+		var hacker
+		var vip
+		var vacBan
+		var moderador
+
+		// Obtener información del usuario
 		const member = message.mentions.members.first() || message.guild.members.cache.get(args[0]);
 		if (!member) return message.author.send(':x: | Para saber la información de un usuario primero debes mencionarlo!');
 
 		if (!message.member.permissions.has(PermissionsBitField.Flags.ManageMessages)) return message.author.send(':x: | No eres un moderador');
 
 		if (member.permissions.has(PermissionsBitField.Flags.ManageMessages)) {
-			var moderador = [':white_check_mark:'];
-		}
-
-		if (!member.permissions.has(PermissionsBitField.Flags.ManageMessages)) {
-			var moderador = [':x:'];
+			moderador = [':white_check_mark:'];
+		} else {
+			moderador = [':x:'];
 		}
 
 		if (member.roles.cache.find(role => role.id === '862051677720936448')) {
-			var vacBan = [':white_check_mark:'];
-		}
-		if (!member.roles.cache.find(role => role.id === '862051677720936448')) {
-			var vacBan = [':x:'];
+			vacBan = [':white_check_mark:'];
+		} else {
+			vacBan = [':x:'];
 		}
 
 		if (member.roles.cache.find(role => role.id === '859856804477534228')) {
-			var hacker = [':white_check_mark:'];
-		}
-		if (!member.roles.cache.find(role => role.id === '859856804477534228')) {
-			var hacker = [':x:'];
-		}
-		if (member.roles.cache.find(role => role.id === '937228279063138384')) {
-			var vip = [':white_check_mark:'];
-		}
-		if (!member.roles.cache.find(role => role.id === '937228279063138384')) {
-			var vip = [':x:'];
+			hacker = [':white_check_mark:'];
+		} else {
+			hacker = [':x:'];
 		}
 
+		if (member.roles.cache.find(role => role.id === '937228279063138384')) {
+			vip = [':white_check_mark:'];
+		} else {
+			vip = [':x:'];
+		}
+
+		// Crear embed con la información del usuario
 		const userInfo = new EmbedBuilder()
 			.setTimestamp()
 			.setThumbnail(member.user.displayAvatarURL())

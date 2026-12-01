@@ -1,6 +1,6 @@
+/* eslint-disable no-useless-escape */
 // ----------------- Librerías -----------------
 const { EmbedBuilder } = require('discord.js');
-const chalk = require('chalk');
 
 // ---------------------- Modelos -------------------------
 const inventory = require('../../Schema/inventory-schema');
@@ -26,8 +26,8 @@ module.exports = {
 		if (items.length === 0) return message.reply({ content: '[!] Actualmente la tienda se encuentra vacía!' });
 
 		switch (args[0]) {
-		case 'list' || 'lista': // ? Comando para ver los items disponibles en la tienda
-			const shoplistEmbed = new EmbedBuilder() // ! Embed de la lista de items
+		case 'list' | 'lista': // ? Comando para ver los items disponibles en la tienda
+			{ const shoplistEmbed = new EmbedBuilder() // ! Embed de la lista de items
 				.setAuthor({ name: 'Tienda', iconURL: 'https://imgur.com/8OYBVIJ.png' }) //* Icono de la tienda
 				.setTitle('Items disponibles en la tienda') //* Título del embed
 				.setDescription(q) //* Descripción del embed con los items disponibles
@@ -38,10 +38,10 @@ module.exports = {
 			message.channel.send({ embeds: [shoplistEmbed] }); //* Edita el mensaje para mostrar los items disponibles
 
 			// //shopping.edit(`Objetos actualmente disponibles en la tienda:\n` + q)
-			break;
+			break; }
 
-		case 'buy' || 'comprar': // ? Comando para comprar un item de la tienda
-			const balanceData = await economia.findOne({ userID: message.author.id, guildID: message.guild.id });
+		case 'buy' | 'comprar': // ? Comando para comprar un item de la tienda
+			{ const balanceData = await economia.findOne({ userID: message.author.id, guildID: message.guild.id });
 			if (!args[1]) return message.author.send('❌ | **Syntax Error** | ❌\nPara comprar un item debes poner su nombre o ID!');
 			if (!balanceData) {
 				return message.channel.send('❌ | No tienes una cuenta de Wolfcoins, por favor usa el comando **\`w!bal\`** para crear una cuenta!');
@@ -104,11 +104,11 @@ module.exports = {
 			message.channel.send(`${message.author} Ha comprado: **${itemName}** por *${itemPrice} Wolfcoins*`); //* Edita el mensaje para mostrar que el usuario ha comprado el item
 
 			await economia.findOneAndUpdate({ userID: message.author.id }, { dinero: userBalance - itemPrice }); //* Resta las Wolfcoins del usuario al comprar el item
-			break;
+			break; }
 
-		case 'help' || 'ayuda': // ? Comando para ver la ayuda de la tienda
+		case 'help' | 'ayuda': // ? Comando para ver la ayuda de la tienda
 		default:
-			const shoppingEmbed = new EmbedBuilder() //* Embed de la tienda
+			{ const shoppingEmbed = new EmbedBuilder() //* Embed de la tienda
 				.setTitle(`¡Bienvenido a la Tienda ${message.author.username}!`)
 				.setAuthor({ name: 'Tienda', iconURL: 'https://imgur.com/8OYBVIJ.png' })
 				.setColor('Gold')
@@ -123,11 +123,8 @@ module.exports = {
 						value: '**\`w!shop buy <Nombre del item o su ID>\`**',
 					},
 				);
-			const shopHelp = message.channel.send({ embeds: [shoppingEmbed] }); //* Envía el mensaje de ayuda de la tienda
-
-			setTimeout(() => {
-				// shopHelp.delete().catch(console.error)
-			}, 5000);
+			
+			message.channel.send({ embeds: [shoppingEmbed] }); } //* Envía el mensaje de ayuda de la tienda
 		}
 
 	},

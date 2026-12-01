@@ -24,7 +24,7 @@ module.exports = {
 		//* ==================== Sistema de Verificación ====================
 		const filePath = path.join(getBasePath(), 'events', 'verification_message_id.json'); //* Ruta del archivo JSON donde se guarda el ID del mensaje de verificación
 		const channel = client.channels.cache.get(VERIFICATION_CHANNEL);
-		let data = {};
+		let data
 
 		try {
 			if (!fs.existsSync(filePath)) {
@@ -51,11 +51,9 @@ module.exports = {
 			//* Si el mensaje no existe, lo crea de nuevo y elimina el ID del mensaje anterior del archivo JSON
 			if (!existingMessage) {
 				console.log(chalk.redBright('[!] El embed de Verificación ya no existe o no se encuentra!\n'));
-
 				fs.writeFileSync(filePath, JSON.stringify({ verificationMessageID: null })); //* Elimina el ID del embed anterior
 
 				console.log(chalk.blueBright('[-] ID del embed anterior eliminado. enviando nuevo mensaje de verificación...\n'));
-
 				return createVerificationMessage(client, channel, TERMS_CHANNEL, filePath);
 			}
 

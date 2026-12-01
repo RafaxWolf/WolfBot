@@ -9,7 +9,7 @@ module.exports = {
 		const datos = await economia.findOne({ userID: message.author.id, guildID: message.guild.id });
 		if (!datos) {
 			const nuevosdatos = new economia({
-				userID: user.id,
+				userID: message.author.id,
 				guildID: message.guild.id,
 				dinero: 0,
 				dinerobanco: 0,

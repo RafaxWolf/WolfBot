@@ -1,3 +1,4 @@
+/* eslint-disable no-useless-escape */
 const { EmbedBuilder } = require('discord.js');
 
 module.exports = {
@@ -5,8 +6,6 @@ module.exports = {
 	alias: ['ayuda', '?'],
 
 	async execute(client, message, args) {
-
-		const messages = await message.channel.messages.fetch({ limit: 2 });
 
 		if (!args[0]) {
 			const helpEmbed = new EmbedBuilder()
@@ -28,7 +27,7 @@ module.exports = {
 
 		switch (args[0]) {
 		case 'economy', 'money':
-			const economy = new EmbedBuilder()
+			{ const economy = new EmbedBuilder()
 				.setTitle('Economia')
 				.setColor('Green')
 				.setDescription('**Lista de comandos del sistema de economia**')
@@ -46,7 +45,7 @@ module.exports = {
 				.setTimestamp();
 
 			message.channel.send({ embeds: [economy] });
-			break;
+			break; }
 
 		case 'hacking':
 			message.channel.send(`
@@ -67,7 +66,7 @@ module.exports = {
 			break;
 
 		case 'music':
-			const music = new EmbedBuilder()
+			{ const music = new EmbedBuilder()
 				.setTitle('Música')
 				.setColor('Red')
 				.setDescription('**Lista de comandos del sistema de música**')
@@ -90,7 +89,7 @@ module.exports = {
 				);
 
 			message.channel.send({ embeds: [music] });
-			break;
+			break; }
 
 		case 'experience', 'xp':
 

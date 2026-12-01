@@ -1,0 +1,24 @@
+{
+  "Información": [
+    "help", 
+    "ping", 
+    "server-info", 
+    "user", 
+    "version"
+  ],
+
+  "Música": [
+    "music-metadata", "play", "seek"
+  ],
+  
+  "Economía y tienda": ["additem", "inventory", "leaderboards", "roulette", "shop"],
+  
+  "Moderación": ["chsay", "mod", "usersend", "warn", "warnlist", "warnremove"],
+  
+  "Utilidades": ["bug-report", "creatembed", "createfile", "decrypt", "decrypt-old", "encrypt", "numerorandom", "say", "uploadfile"],
+  
+  "Comunidad": ["hack", "workshop"],
+  
+  "Administración": ["database"]
+
+}

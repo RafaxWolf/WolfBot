@@ -13,6 +13,7 @@ WolfBot es un bot de Discord desarrollado con JavaScript a lo largo de más de c
 - [Docker Compose](#docker-compose)
 - [FAQ](#faq)
 - [Handlers](#handlers)
+- [Pruebas](#pruebas)
 - [Embeds](#embeds)
 - [Autor](#autor)
 - [Licencia](#licencia)
@@ -96,11 +97,11 @@ A: Puedes contribuir a través del repositorio oficial de Github: [WolfBot Open-
 
 ## Handlers
 
-La funcionalidad de WolfBot se divide en **handlers** modulares que viven bajo el directorio `build/`. Se cargan automáticamente al iniciar el bot.
+Los handlers fuente de WolfBot viven en `src/`; `npm run build` los copia a `build/` para producción.
 
 ### Comandos de prefijo
 
-- **Ubicación:** `build/commands/<category>/`
+- **Ubicación:** `src/commands/<Categoría>/`
 - **Formato del archivo:** Cualquier `.js` que exporte un objeto con las siguientes claves:
   - `name` (cadena)
   - `alias` (array de cadenas, opcional)
@@ -119,7 +120,7 @@ module.exports = {
 
 ### Comandos slash
 
-- **Ubicación:** `build/slashcmd/` o `build/commands/<category>/slash/`
+- **Ubicación:** `src/slashcmd/`
 - **Formato del archivo:** Cualquier `.js` que exporte un objeto con:
   - `data` – una instancia de `SlashCommandBuilder` que describe el comando
   - `run(client, interaction)` – función asíncrona que maneja el comando
@@ -140,7 +141,7 @@ module.exports = {
 
 ### Eventos
 
-- **Ubicación:** `build/events/`
+- **Ubicación:** `src/events/`
 - **Formato del archivo:** Cualquier `.js` que exporte un objeto con:
   - `name` (nombre del evento, ej. `ready`)
   - `execute(client)` – función que se llama cuando ocurre el evento
@@ -157,7 +158,7 @@ module.exports = {
 
 ### Esquemas
 
-- **Ubicación:** `build/Schema/` o `src/models/`
+- **Ubicación:** `src/Schema/`
 - **Formato del archivo:** Cualquier `.js` que exporte un modelo de Mongoose.
 - **Ejemplo (`user.js`):**
 
@@ -175,11 +176,15 @@ module.exports = model("User", UserSchema);
 
 ---
 
-Para información más detallada, consulta la referencia completa en el documento [Handler.es.md](/Documents/Handler.es.md).
+Para ver las carpetas de handlers y el enrutamiento de interacciones, consulta la [guía de handlers](./Documents/Handler.es.md).
+
+## Pruebas
+
+Ejecuta las pruebas unitarias y de contrato con `npm test`. Usan el runner integrado de Node y están fuera de `src/`, en [`tests/`](./tests/). La [guía de pruebas](./Documents/Testing.es.md) explica qué cubren y sus límites.
 
 ## Embeds
 
-Para la referencia de los helpers de embeds (opciones y ejemplos de uso), consulta [Embeds.es.md](/Documents/Embeds.es.md).
+Para consultar las opciones y ejemplos de los helpers de embeds, revisa [Embeds.es.md](./Documents/Embeds.es.md).
 
 ## Autor
 

@@ -100,4 +100,4 @@ Cuando `showFooter` es `true`, el footer muestra `message.author.username`. En u
 
 ## En inglés
 
-[Embeds.md](/Documents/Embeds.md) – Esta versión está traducida al inglés.
+[Embeds.md](./Embeds.md) – Esta versión está traducida al inglés.

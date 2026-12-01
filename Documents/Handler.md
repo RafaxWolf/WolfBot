@@ -1,11 +1,9 @@
 # Handlers
 
-WolfBot's functionality is split into modular **handlers**. Each handler type lives in a dedicated folder and is discovered and loaded automatically at startup.
-
-(handlers are created with `require()` at boot, no manual registration needed)
+WolfBot separates its functionality into modular **handlers**. Commands and events load at startup; button, menu, and modal handlers are discovered in their folders and routed through `src/events/interactionCreate.js`.
 
 ***Language***
-- [🇪🇸 Español](/Documents/Handler.es.md)
+- [🇪🇸 Español](./Handler.es.md)
 - 🇺🇸 English
 
 ## Handler types
@@ -15,11 +13,44 @@ WolfBot's functionality is split into modular **handlers**. Each handler type li
 | Prefix commands | `src/commands/<Category>/` | Flattened and loaded into `client.commands` |
 | Slash commands | `src/slashcmd/` | Loaded into `client.slashCommands` and registered via Discord |
 | Events | `src/events/` | Registered on the client at startup |
+| Interaction Handlers | `src/interactions/<type>/` | Routed by `interactionCreate` |
 | Schemas | `src/Schema/` | Plain Mongoose models, required where needed |
 
 > Info: `src/utils/getBasePath.js` returns `./src` in dev and `./build` in production.
 
 > Any code that reads files or config from the filesystem should use it instead of hardcoding a path.
+
+## Interaction handlers
+
+`src/events/interactionCreate.js` identifies the interaction type and delegates to a dedicated handler:
+
+| Type | Folder | Current example |
+| --- | --- | --- |
+| Slash commands | `src/slashcmd/<name>.js` | `slashInteractionHandler` finds the command in `client.slashCommands` and runs `run` |
+| Select menus | `src/interactions/selectMenus/<feature>.js` | `workshop.js` handles the `workshop` menu |
+| Buttons | `src/interactions/buttons/<feature>.js` | `verification.js` handles the `verification` button |
+| Modals | `src/interactions/modals/<feature>.js` | `report.js` handles the `report` form |
+
+### Creating an interaction handler
+
+1. For an existing button, menu, or modal type, create its own file in that folder, such as `src/interactions/buttons/greeting.js`.
+2. Export `{ customId, execute(client, interaction) }`. `customId` must match the component; `src/functions/interactionHandler.js` discovers these files at startup.
+3. Put the action in `execute`. You do not need to edit the event or loader to add another feature of the same type.
+4. In the component that starts the interaction, use the same ID with `setCustomId('greeting')` (or `ModalBuilder#setCustomId('greeting')` for a modal).
+5. For a new Discord interaction type, create its folder under `src/interactions/` and add its Discord.js type check in `src/events/interactionCreate.js`; the loader discovers the folder automatically.
+
+Minimal button handler example:
+
+```js
+module.exports = {
+  customId: 'my-id',
+  async execute(client, interaction) {
+    await interaction.reply('Button received!');
+  }
+};
+```
+
+Each file represents one feature, like each prefix command has its own file in a category folder.
 
 ## Prefix commands
 
@@ -144,4 +175,4 @@ module.exports = model('name', name)
 - Events: `src/events/` (e.g. `interactionCreate.js`, `ready.js`).
 - Schemas: `src/Schema/` (e.g. `economia-schema.js`, `xp-schema.js`).
 
-For more detailed information, see the full [Handlers reference](/Documents/Handlers.md).
+For the Spanish version, see [Handler.es.md](./Handler.es.md).

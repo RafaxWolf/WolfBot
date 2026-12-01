@@ -16,7 +16,7 @@ function getRandomLine(filename) {
 			return;
 		}
 
-		const randomIndex = Math.floor(Math.random() * fullLine);
+		const randomIndex = Math.floor(Math.random() * fullLine.length);
 
 		return fullLine[randomIndex];
 	}

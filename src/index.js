@@ -1,4 +1,3 @@
-/* eslint-disable no-inline-comments */
 //* JavaScript
 const fs = require('fs');
 const path = require('node:path');
@@ -41,9 +40,11 @@ connectTo(initialDB).catch(err =>
 //* Functions
 const commandHandler = require('./functions/commandsHandler'); //* Archivo de las funciones de los Prefix Commands
 const slashCommandHandler = require('./functions/slashCommandsHandler'); //* Archivo de las funciones de los Slash Commands
+const interactionHandler = require('./functions/interactionHandler'); //* Handlers de botones, menús y modales
 
 client.commands = commandHandler; //* Handler de los Prefix Commands
 client.slashCommands = slashCommandHandler; //* Handler de los Slash Commands
+client.interactionHandlers = interactionHandler;
 
 // -----------------------------------------Prefix Commands-----------------------------------------
 
@@ -51,10 +52,10 @@ client.on('messageCreate', async (message) => {
 
 	const prefix = 'w!'; // ! Prefix del Bot
 
-	const authPrefix = 'wAuth!'; // ! Prefix para comandos de creador
+	//const authPrefix = 'wAuth!'; // ! Prefix para comandos de creador
 
 	if (message.author.bot) return;
-	if (message.content.toLowerCase().startsWith(authPrefix.toLowerCase())) {
+	/* if (message.content.toLowerCase().startsWith(authPrefix.toLowerCase())) {
 		if (message.author.id !== AUTHOR_ID) return message.reply('❌ | No tienes permisos para usar comandos de desarrollador.');
 
 		const [command, ...args] = message.content.slice(authPrefix.length).trim().split(/\s+/);
@@ -73,7 +74,7 @@ client.on('messageCreate', async (message) => {
 		return;
 	}
 
-	if (!message.guild) return;
+	if (!message.guild) return; */
 
 	// !------------------------------------------------------------------Log de la Consola------------------------------------------------------------------
 
@@ -198,15 +199,15 @@ client.on('messageCreate', async (message) => {
 
 		//* Después de ejecutar el comando, elimina el mensaje del autor
 		if (cmd) {
-			if (cmd.devOnly) return message.reply('Usa el prefijo privado `wAuth!` para ese comando.');
+			//if (cmd.devOnly) return message.reply('Usa el prefijo privado `wAuth!` para ese comando.');
 			setTimeout(() => {
 				message.delete();
-			}, 850);
+			}, 850); 
 
 			/*
-          Verificadores / Validadores
-          en los comandos
-        */
+          		Verificadores / Validadores
+          		en los comandos
+        	*/
 
 			//* Verifica si el comando necesita estar en un canal de voz
 			if (cmd.inVoiceChannel && !message.member.voice.channel) {

@@ -37,9 +37,9 @@ module.exports = {
 			randomNumbers += randomNumber.toString();
 		}
 
-		const resultWithEmojis = randomNumbers.split('').map(num => emojis[num]).join('');
+		//const resultWithEmojis = randomNumbers.split('').map(num => emojis[num]).join('');
 
-		const sentMessage = await message.channel.send(`Slots: ${resultWithEmojis}`);
+		//const sentMessage = await message.channel.send(`Slots: ${resultWithEmojis}`);
 
 		await new Promise((resolve) => setTimeout(resolve, 1000));
 

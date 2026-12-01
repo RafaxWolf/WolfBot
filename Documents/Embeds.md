@@ -99,4 +99,4 @@ When `showFooter` is `true` the footer shows `message.author.username`. In a sla
 - `src/functions/searchHandler.js`
 
 ## En español
-[Embeds.es.md](/Documents/Embeds.es.md) – This document is also available in Spanish.
+[Embeds.es.md](./Embeds.es.md) – This document is also available in Spanish.

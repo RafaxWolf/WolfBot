@@ -18,7 +18,7 @@ module.exports = {
 		const user = message.mentions.members.first() || message.guild.members.cache.get(args[0]); // mención
 
 		if (!user) return message.reply('Tienes que mencionar a uun usuario!');
-		if (!reason) return message.reply(`Debes poner una razon para Banear al usuario ${user.user.username}!`);
+		//if (!reason) return message.reply(`Debes poner una razon para Banear al usuario ${user.user.username}!`);
 
 		if (perms) {
 			if (!args[2]) {

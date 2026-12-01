@@ -11,7 +11,7 @@
     "update": "ncu --upgrade && npm install",
     "slash": "node src/slashcommands.js",
     "lint": "eslint .",
-    "test": "node --test"
+    "test": "node --test tests/*.test.js"
   },
   "keywords": [],
   "author": "RafaxWolf",
@@ -22,7 +22,7 @@
     "@distube/direct-link": "^1.0.1",
     "@distube/soundcloud": "^2.0.4",
     "@distube/spotify": "^2.0.2",
-    "@distube/youtube": "^1.0.4",
+    "@distube/youtube": "^1.1.0",
     "@distube/yt-dlp": "^2.0.1",
     "@snazzah/davey": "^0.1.12",
     "archiver": "^8.0.0",

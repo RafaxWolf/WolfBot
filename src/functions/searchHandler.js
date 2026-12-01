@@ -5,20 +5,27 @@ async function searchResult(client, message, results) {
 	const content = results.map(song =>
 		`**${++i}**.) **\`${song.uploader.name}\`** | *${song.name}* - \`[${song.formattedDuration}]\``,
 	).join('\n');
-	const search = normalEmbedBuilder(client, message, 'Yellow', '**Elige una de las opciones de abajo.**', content);
-
-	setTimeout(() => {
-		search.delete().catch(console.error);
-	}, 20000);
-	return search;
+	return normalEmbedBuilder(client, message, {
+		color: 'Yellow',
+		title: '**Elige una de las opciones de abajo.**',
+		description: content,
+	});
 }
 
 async function searchCancel(message) {
-	return normalEmbedBuilder(null, message, 'Red', null, '❌ | Búsqueda cancelada (no se recibió respuesta).');
+	return normalEmbedBuilder(null, message, {
+		color: 'Red',
+		title: 'Búsqueda cancelada',
+		description: '❌ | Búsqueda cancelada (no se recibió respuesta).',
+	});
 }
 
 async function searchInvalidAnswer(message) {
-	return normalEmbedBuilder(null, message, 'Red', null, '❌ | Respuesta inválida. Búsqueda cancelada.');
+	return normalEmbedBuilder(null, message, {
+		color: 'Red',
+		title: 'Respuesta inválida',
+		description: '❌ | Respuesta inválida. Búsqueda cancelada.',
+	});
 }
 
 module.exports = {

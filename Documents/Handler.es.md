@@ -1,12 +1,10 @@
 # Handlers
 
-La funcionalidad de WolfBot se divide en **handlers** modulares. Cada tipo de handler vive en una carpeta dedicada y se descubre y carga automáticamente al iniciar el bot. 
-
-(los handlers se crean con `require()` al arrancar el bot, no hace falta registrarlos a mano)
+WolfBot separa su funcionalidad en **handlers** modulares. Los comandos y eventos se cargan al iniciar; los handlers de botones, menús y modales se descubren en sus carpetas y se enrutan desde `src/events/interactionCreate.js`.
 
 ***Language***
 - 🇪🇸 Español
-- [🇺🇸 English](/Documents/Handler.md)
+- [🇺🇸 English](./Handler.md)
 
 ## Tipos de handlers
 
@@ -15,11 +13,44 @@ La funcionalidad de WolfBot se divide en **handlers** modulares. Cada tipo de ha
 | Prefix Commands | `src/commands/<Category>/` | Aplanados y cargados en `client.commands` |
 | Slash Commands | `src/slashcmd/` | Cargados en `client.slashCommands` y registrados en Discord |
 | Events | `src/events/` | Registrados en el cliente al iniciar |
+| Interaction Handlers | `src/interactions/<tipo>/` | Enrutados por `interactionCreate` |
 | Schemas | `src/Schema/` | Modelos de Mongoose, requeridos donde se necesiten |
 
 > Info: `src/utils/getBasePath.js` devuelve `./src` en desarrollo y `./build` en producción.
 
 > Cualquier código que lea archivos o configuración del sistema de archivos debería usarlo en lugar de hardcodear una ruta.
+
+## Handlers de interacciones
+
+`src/events/interactionCreate.js` identifica el tipo de interacción y delega a un handler dedicado:
+
+| Tipo | Carpeta | Ejemplo actual |
+| --- | --- | --- |
+| Slash commands | `src/slashcmd/<nombre>.js` | `slashInteractionHandler` busca el comando en `client.slashCommands` y ejecuta `run` |
+| Menús de selección | `src/interactions/selectMenus/<función>.js` | `workshop.js` atiende el menú `workshop` |
+| Botones | `src/interactions/buttons/<función>.js` | `verification.js` atiende el botón `verification` |
+| Modales | `src/interactions/modals/<función>.js` | `report.js` atiende el formulario `report` |
+
+### Crear un handler para una interacción
+
+1. Para un botón, menú o modal existente, crea un archivo propio en su carpeta: por ejemplo `src/interactions/buttons/saludo.js`.
+2. Exporta `{ customId, execute(client, interaction) }`. El `customId` debe coincidir con el del componente; el cargador `src/functions/interactionHandler.js` descubre los archivos al iniciar.
+3. Implementa la acción en `execute`. No hace falta editar el evento ni el cargador para agregar otra función del mismo tipo.
+4. En el componente que inicia la interacción, usa el mismo ID con `setCustomId('saludo')` (o `ModalBuilder#setCustomId('saludo')` para un modal).
+5. Si agregas un tipo nuevo de interacción de Discord, crea su carpeta bajo `src/interactions/` y agrega su comprobador en `src/events/interactionCreate.js`; el cargador descubre la carpeta automáticamente.
+
+Ejemplo mínimo de handler de botón:
+
+```js
+module.exports = {
+  customId: 'mi-id',
+  async execute(client, interaction) {
+    await interaction.reply('¡Botón recibido!');
+  }
+};
+```
+
+Cada archivo representa una función concreta, igual que cada comando de prefijo tiene su propio archivo dentro de una categoría.
 
 ## Prefix Commands
 

@@ -59,23 +59,28 @@ module.exports = {
  * @param {string} method Method of Encryption
  */
 function decrypt(client, interaction, text, passwd, method) {
+	var ciphertext
+
 	switch (method) {
 	// Base64
 	case 'b64':
-		var ciphertext = CryptoJS.enc.Utf8(text).toString();
+		ciphertext = CryptoJS.enc.Utf8(text).toString();
 		interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}`, flags: MessageFlags.Ephemeral });
 		break;
-		// AES
+
+	// AES
 	case 'aes':
-		var ciphertext = CryptoJS.AES.decrypt(text, passwd).toString();
+		ciphertext = CryptoJS.AES.decrypt(text, passwd).toString();
 		interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}\nContraseña: ${passwd}`, flags: MessageFlags.Ephemeral });
 		break;
-		// Hex
+
+	// Hex
 	case 'hex':
-		var ciphertext = CryptoJS.enc.Utf8(text).toString();
+		ciphertext = CryptoJS.enc.Utf8(text).toString();
 		interaction.reply({ content: `Mensaje Desencriptado:\n${ciphertext}`, flags: MessageFlags.Ephemeral });
 		break;
-	case _:
+
+	default:
 		interaction.reply({ content: '[!] Error al desencriptar.', flags: MessageFlags.Ephemeral });
 		break;
 	}
